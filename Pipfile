@@ -1,0 +1,22 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+streamlit = "==1.45.1"
+pandas = "==2.2.3"
+numpy = "==2.0.2"
+matplotlib = "==3.9.4"
+seaborn = "==0.13.2"
+pydantic = "==2.11.4"
+cairosvg = "==2.8.2"
+pillow = "==11.2.1"
+svgwrite = "==1.4.3"
+bs4 = "==0.0.2"
+requests = "==2.32.3"
+
+[dev-packages]
+
+[requires]
+python_version = "3.12.1"

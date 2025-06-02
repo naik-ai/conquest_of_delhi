@@ -1,0 +1,584 @@
+# Conquest of Delhi – Simplified Strategic Board Game
+
+## Game Overview and Theme
+
+**Game Specifications:**
+- **Players**: 2-4 players
+- **Duration**: 90-120 minutes
+- **Age**: 12+ years
+- **Complexity**: Medium-High
+
+You and your rivals take the roles of former generals of the Delhi Empire, each vying for the throne after the Emperor's sudden death. The game features 25 major Indian cities arranged in concentric rings around Delhi based on their economic contribution. Your goal is to conquer enough inner cities to assault Delhi and claim the Peacock Throne through strategic warfare, economic management, and tactical bluffing.
+
+## Components and Board Setup
+
+### Main Map Board
+- 25 major Indian cities dynamically selected from CSV data based on economic contribution
+- Each city has a terrain type (Plains, Forest, Hills, Desert) randomly and evenly distributed
+- Cities connected in clean diamond pattern with nearest neighbors only
+- **5-Ring Structure(Inner to Outer)**: 
+  - **Ring 0: Delhi** (Center - 1 city)
+  - **Ring 1: Highest Contributors** (6 cities: Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Ahmedabad)
+  - **Ring 2: Major Centers** (6 cities: Pune, Surat, Jaipur, Lucknow, Kanpur, Nagpur) 
+  - **Ring 3: Regional Hubs** (6 cities: Indore, Thane, Bhopal, Visakhapatnam, Pimpri-Chinchwad, Patna)
+  - **Ring 4: Inner Ring** (6 cities: Vadodara, Ghaziabad, Ludhiana, Agra, Nashik, Faridabad)
+
+### Connection Pattern
+
+Ring 0 (Delhi - Center)
+	-	Connects directly outward to all 6 Ring 1 cities (Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Ahmedabad).
+
+Ring 1
+	-	Internal connections: Each city connects to its 2 adjacent Ring 1 neighbors, forming a continuous hexagonal loop.
+	-	Inward connection: Each city connects directly to Delhi (Ring 0).
+	-	Outward connections: Each city connects to its 2 nearest cities in Ring 2, positioned directly outward and adjacent radially.
+
+Ring 2
+	-	Internal connections: Each city connects to its 2 adjacent Ring 2 neighbors, creating a continuous hexagonal loop.
+	-	Inward connections: Each city connects directly inward to its 2 nearest cities in Ring 1, positioned between them radially.
+	-	Outward connections: Each city connects directly outward to its 2 nearest cities in Ring 3, positioned similarly between them radially.
+
+Ring 3
+	-	Internal connections: Each city connects to its 2 adjacent Ring 3 neighbors, forming a continuous hexagonal loop.
+	-	Inward connections: Each city connects directly inward to its 2 nearest cities in Ring 2, radially placed.
+	-	Outward connections: Each city connects directly outward to its 2 nearest cities in Ring 4, positioned radially outward and adjacent.
+
+Ring 4
+	-	Internal connections: Each city connects to its 2 adjacent Ring 4 neighbors, completing the outermost hexagonal loop.
+	-	Inward connections: Each city connects directly inward to its 2 nearest cities in Ring 3, providing inward accessibility.
+	-	No outward connections (outermost ring).
+
+Summary of Connections per City:
+	•	Ring 0 (Delhi): 6 connections (all to Ring 1).
+	•	Ring 1: 5 connections each (1 inward, 2 internal, 2 outward).
+	•	Ring 2 & Ring 3: 6 connections each (2 inward, 2 internal, 2 outward).
+	•	Ring 4: 4 connections each (2 internal, 2 inward).
+
+## Game Visuals
+
+- Delhi is in the center of the board.
+- players are color coded.
+- a circular color ring around the city highlight which player owns it. 
+- Initially there is no color ring around the city. 
+- Starting city of the player is highlighted with a color ring.
+- A dotted black ring around the city represents the dice face that was rolled in current turn.
+- Troop identifiers(symbols)- 1 side of the token has the troop type below and the other side has blank.
+    - Infantry: * 🚶‍♂️
+    - Cavalry: + 🐎
+    - Artillery: > 💣
+    - Archers: @ 🏹
+    - Knights: ♔ (crown) ⚔️
+    - Dummy: (blank) 👻
+- **City Terrain**: Four terrain types randomly and evenly distributed across all cities
+  - **Plains**: Light green background - Favors Artillery and Archers
+  - **Forest**: Dark green background - Favors Infantry  
+  - **Hills**: Brown background - Favors Archers (reduced Cavalry effectiveness)
+  - **Desert**: Grey background - Favors Cavalry and Infantry
+
+## Game Mechanics
+
+### Dice System
+- Each ring (except Delhi) has cities numbered with unique dice faces (1-6)
+- All rings except Delhi have exactly 6 cities (faces 1-6)
+- Dice roll determines which city in each ring receives gold payout
+
+### Unit Tokens
+
+| Unit Type | Base Power | Terrain Bonuses | Role | Cost |
+|-----------|------------|-----------------|------|------|
+| **Infantry** | 2 | 4 in Forest/Hills | Attack & Defense | 2 gold |
+| **Cavalry** | 2 | 6 in Desert | Attack & Defense | 3 gold |
+| **Artillery** | 2 | 8 in Plains, 10 when defending | Defense specialist | 5 gold |
+| **Archers** | 2 | 4 in Plains/Desert | Attack & Defense | 2 gold |
+| **Knights** | 10 | 10 everywhere | Attack & Defense | 10 gold |
+
+**Unit Characteristics:**
+
+**Infantry** ⭐ Versatile Ground Forces
+- Most cost-effective unit at 2 gold with solid 2 base power
+- Excels in Forest and Hills terrain (4 power) - doubles effectiveness
+- Balanced attack and defense capabilities for frontline combat
+- Ideal for early game expansion and holding key terrain positions
+- Best value for money when fighting in preferred terrain
+
+**Cavalry** ⚔️ Mobile Strike Force  
+- Fast-moving units with moderate cost (3 gold) and 2 base power
+- Devastating in Desert terrain (6 power) - triples base effectiveness
+- Strong mobility for flanking maneuvers and rapid territory expansion
+- Excellent for hit-and-run tactics and exploiting gaps in enemy lines
+- Higher cost but superior Desert dominance makes them terrain specialists
+
+**Artillery** 🏰 Defensive Powerhouse
+- Expensive elite units (5 gold) specializing in defensive warfare
+- Moderate attack power (2 base, 8 in Plains) but exceptional when defending
+- Massive defensive bonus (10 power) makes cities nearly impregnable
+- Best suited for fortifying key strategic positions and city defense
+- High cost limits numbers but provides unmatched defensive capability
+
+**Archers** 🏹 Flexible Ranged Support
+- Affordable versatile units (2 gold) with good terrain adaptability
+- Strong in both Plains and Desert terrain (4 power each)
+- Excellent support units for combined arms tactics
+- Perfect for controlling multiple terrain types with single unit investment
+- Most terrain-flexible unit - effective across diverse battlefield conditions
+
+**Knights** 🐴 Elite Cavalry
+- Premium units (10 gold) with exceptional 10 base power
+- Unmatched attack and defense capabilities across all terrains
+- Exceptional mobility for rapid flanking maneuvers and city capture
+- Perfect for decisive strikes and city capture
+- Highest cost but highest potential payoff in any situation
+- **Purchase Requirement**: Must control 3 cities of the same terrain type simultaneously
+  - Example: Control 3 Forest cities to buy Knights
+  - Starting Knight is exempt from this rule
+  - If you lose terrain cities after purchase, you keep existing Knights
+
+**Combat Notes:**
+- All units can attack and defend except Artillery (defense specialist with massive defensive bonus)
+- Terrain bonuses apply when fighting in the unit's preferred terrain
+- Cavalry suffers penalty in Hills terrain (reduced to 1 power)
+- Artillery gets exceptional defensive bonus (10 power when defending in Plains)
+- Knights can be bought only after capturing 3 same terrain cities.
+
+### Gold Economy
+- **City Income**: 
+  - Ring 0 (Delhi): 30 gold
+  - Ring 1 (Highest Contributors): 10 gold
+  - Ring 2 (Major Centers): 7 gold
+  - Ring 3 (Regional Hubs): 5 gold
+  - Ring 4 (Inner Ring): 3 gold
+- **Troop Costs**: Infantry (2g), Cavalry (3g), Artillery (5g), Archers (2g), Knights (10g)
+- **City Ownership**: Costs 3 gold to claim unowned city after moving troops there
+- **Plunder**: Option to take accumulated gold from captured cities
+
+## Game Setup
+
+### Starting Setup Procedure
+1. **Determine Player Order**: Roll dice - highest goes first, then clockwise
+2. **Choose Starting Cities**: In turn order, each player selects any Ring 4 city (innermost ring)
+   - Cannot choose same city as another player
+   - Must choose different cities
+3. **Place Starting Units**: All starting units go in chosen starting city
+4. **Assign Terrain**: Randomly distribute terrain types (see Board Setup)
+5. **Assign Dice Numbers**: Each city in rings 1-4 gets a dice number 1-6
+
+### Starting Resources (Per Player)
+- **Gold**: 15 gold
+- **Starting Troops**: 20 Dummy, 5 Infantry, 5 Cavalry, 5 Archers, 1 Knight, 1 Artillery
+- **Scout Tokens**: 2 (for revealing enemy units) - cannot be bought or replenished
+- **Capital Token**: 1 capital token + unlimited decoy tokens (used after 3rd city capture)
+- **Starting Position**: Choose any Ring 4 city (must be different from other players)
+- **No Initial Capital**: Capital must be established after capturing 3rd city
+
+### Board Setup
+- **Terrain Distribution**: Exactly 6 cities of each terrain type (Plains, Forest, Hills, Desert)
+  - 1 city unassigned (24 cities + Delhi = 25 total)
+  - Delhi has no terrain type
+- **Random Assignment**: Shuffle terrain cards and assign to cities randomly
+- **Dice Assignment**: Each ring gets cities numbered 1-6 for dice payouts
+  - Ring 1: Cities 1-6 | Ring 2: Cities 1-6 | Ring 3: Cities 1-6 | Ring 4: Cities 1-6
+- **Initial State**: All cities start neutral with no accumulated gold
+
+## Turn Structure
+
+### Turn Order and Sequence
+1. **Determine Turn Order**: Random at game start, then clockwise
+2. **Player Turn Phase**: Each player takes unlimited actions (like Catan)
+3. **Gold Payout Phase**: After all players complete their turns
+4. **Round End**: Check victory conditions, start next round
+
+### Each Player Turn(Unlimited Actions- like Catan)
+
+**Available Actions (unlimited per turn):**
+1. **Move Army**: Move units from one city to adjacent city.
+    - Players can move units between their own cities (no limit)
+    - Players can move units to adjacent unoccupied cities
+    - Can move multiple units in one action or separately
+    - Cannot move through enemy-controlled cities
+    - **Movement Range**: Units can only move to directly adjacent cities (one move per action)
+    - **Through Neutral Cities**: Can move through unoccupied neutral cities freely
+    - **Stack Limits**: No limit on units per city
+    - **Split Stacks**: Can move some units while leaving others in the city
+2. **Attack City**: Initiate combat with defending forces.
+    - Can attack with units from one city only per battle
+    - Must be adjacent to target city
+    - Combat is mandatory once declared
+    - **Multiple Attacks**: Can attack different cities in same turn (separate actions)
+3. **Buy Troops**: Purchase new units (placed in any controlled city)
+    - Can buy multiple units per action
+    - Must have sufficient gold
+    - Knights require special condition: control 3 same-terrain cities
+    - **Purchase Limits**: No limit on units bought per turn (gold permitting)
+4. **Claim City**: Pay 5 gold to take control of unoccupied city where you have troops
+    - Must have at least one unit in the target city
+    - Cannot claim enemy-controlled cities (must attack first)
+    - **Accumulated Gold**: Gain any gold stored at that city location
+5. **Scout**: Use 2 scout tokens to reveal total enemy strength at any city
+    - Reveals exact unit count and types
+    - Cannot scout empty cities
+    - Cannot be replenished - limited to starting amount
+6. **Manage Capital**: Establish or move capital tokens (after 3rd city capture)
+    - **Establish Capital**: Choose capital city after capturing 3rd city (receive 20 gold bonus)
+    - **Relocate Capital**: Move actual capital to any controlled city (if already established)
+    - **Place Decoys**: Add unlimited decoy tokens in controlled cities
+    - **All tokens appear identical when hidden under ownership markers**
+7. **Reorganize Units**: Redistribute units between your controlled cities
+    - **Free Action**: No cost to move units between your own cities
+    - **Strategic Positioning**: Can concentrate forces or spread defenses
+
+**Turn End**: Player declares "End Turn" when finished with actions
+
+### Gold Payout Phase (After All Players Complete Turns)
+**Dice Rolling Procedure:**
+1. **Roll 4 dice** - one for each ring (Rings 1, 2, 3, 4)
+2. **Rolling Player**: Rotates each round (first player rolls in round 1, second in round 2, etc.)
+3. **Payout Distribution**:
+   - Cities matching dice results receive their ring's income
+   - **If city is owned**: Gold goes directly to controlling player's treasury
+   - **If city is unowned**: Gold accumulates at that city location
+4. **Delhi**: Always receives 30 gold (if controlled)
+   - **Unoccupied Delhi**: If Delhi is unoccupied, 30 gold accumulates there
+   - **Delhi Accumulation**: No limit on gold accumulation at Delhi
+
+**Gold Accumulation Rules:**
+- **City Storage**: Cities can accumulate unlimited gold when unoccupied
+- **Claiming Accumulated Gold**: When claiming neutral city, gain all stored gold immediately
+- **Accumulation Display**: Track accumulated gold with tokens/markers at each city location
+
+## Combat System
+
+### Terrain Advantages
+- Units get **terrain bonuses** when fighting in their preferred terrain
+- **Infantry** → Forest/Hills (4 power total)
+- **Cavalry** → Desert (6 power total) 
+- **Artillery** → Plains (8 power for attack, 10 power when defending)
+- **Archers** → Plains/Desert (4 power total)
+- **Knights** → All terrains (10 power everywhere)
+
+### Combat Resolution
+1. **Reveal Units**: Both sides reveal all units in the battle
+2. **Calculate Power**: Sum base power + terrain bonuses for each side
+   - **Infantry**: 2 base power (4 total in Forest/Hills)
+   - **Cavalry**: 2 base power (6 total in Desert, 1 total in Hills)
+   - **Artillery**: 2 base power (8 total in Plains, 10 total when defending)
+   - **Archers**: 2 base power (4 total in Plains/Desert)
+   - **Knights**: 10 base power (10 total in all terrains)
+   - **Dummy**: 0 power (no terrain bonuses)
+3. **Unit Cancellation**: Same type units cancel each other first (1-for-1)
+   - Example: 3 Infantry vs 2 Infantry = 1 Infantry remains for attacker
+4. **Determine Winner**: Calculate remaining power after cancellation
+   - Higher total power wins, ties go to defender
+5. **Casualties**: 
+   - **Loser**: Loses ALL remaining units
+   - **Winner**: Loses same number of units as loser had remaining
+   - **Casualty Selection**: Winner chooses which of their units are lost
+   - **Example**: If defender had 3 units remaining, winner loses 3 units of their choice
+
+**Special Combat Rules:**
+- **Empty City Attack**: If attacking empty city, automatically capture (no combat)
+- **All Dummy Combat**: If both sides have only dummies, defender wins (no casualties)
+- **Artillery Defensive Bonus**: Artillery gets 10 power when defending (instead of 8) in Plains
+- **Retreat**: No retreat allowed once combat is declared
+- **Mutual Destruction**: If both armies are completely eliminated, city remains with original controller
+- **Cavalry Hills Penalty**: Cavalry reduced to 1 power in Hills terrain (instead of 2 base)
+
+## Victory Conditions (First to achieve any one wins immediately)
+
+### 1. Battle Master: Win 10 Battles
+- **Battle Definition**: Any combat where you are the attacker and win
+- **Tracking**: Each player tracks their battle victories
+- **Immediate Win**: Game ends as soon as any player reaches 10 battle wins
+
+### 2. Territorial Control: Control 13 Cities
+- **City Count**: Must control 13 out of 25 total cities simultaneously
+- **Includes Delhi**: Delhi counts as 1 city toward this total
+- **Control Definition**: Must have at least 1 unit in the city and paid claim cost
+
+**Game End**: Victory is checked at end of each player's turn and after gold payout phase
+
+### Tiebreakers and Game Length
+- **Simultaneous Victory**: If multiple players achieve victory conditions on the same turn, player whose turn it is wins
+- **Multiple Same-Turn Victory**: If achieved during gold payout phase, player earliest in turn order wins
+- **Maximum Game Length**: Game ends after 20 rounds if no victory achieved
+- **Time Limit Victory**: Player with highest total gold (active + treasury) wins
+- **Gold Tie**: If gold totals tied, player controlling most cities wins
+- **Complete Tie**: If still tied, player controlling Delhi wins (or closest to Delhi if uncontrolled)
+- **Victory During Opponent's Turn**: Victory can be achieved during any phase, game ends immediately
+
+## Gold Economy Details
+
+### Treasury and Gold Management
+- **Active Gold**: Gold available for immediate spending during your turn
+- **Treasury Storage**: All unspent gold automatically transfers to your capital's treasury at turn end
+- **Treasury Access**: Can withdraw and spend treasury gold during your turn like regular gold
+- **Pre-Capital Gold**: Before establishing capital, hold gold normally (no treasury storage)
+- **Capital Relocation**: Treasury moves with capital when relocated
+
+### Gold Spending Rules
+- **When**: Can only spend gold during your turn
+- **Sources**: Can spend both active gold and treasury gold
+- **Where**: Purchased units can be placed in any city you control
+- **Multiple Purchases**: Can buy multiple units in same turn
+- **Payment**: Must pay immediately upon purchase
+- **Accumulated Gold**: When claiming neutral city, you gain any gold accumulated there
+
+### Income Sources
+- **Dice Payouts**: Regular income from city selections (goes to treasury if capital established)
+- **Plunder**: One-time gold from captured cities (goes to treasury if capital established)
+- **Accumulated Gold**: Take stored gold when claiming neutral cities (goes to treasury if capital established)
+- **Capital Defense**: 5 gold reward for successfully defending capital (goes to treasury)
+- **Capital Capture**: Base 10 gold + 50% of enemy treasury when capturing capital
+
+### Expenses
+- **Troop Recruitment**: 
+  - Infantry: 2 gold
+  - Archers: 2 gold  
+  - Cavalry: 3 gold
+  - Artillery: 5 gold
+  - Knights: 10 gold
+- **City Ownership**: 5 gold to claim any unoccupied city.
+- **No Maintenance Costs**: Units and cities require no upkeep.
+
+## Game Materials Required
+
+### Physical Components
+- **Game Board**: 25-city layout with terrain markings and dice assignments
+  - **Dimensions**: 24" x 24" recommended minimum
+  - **Material**: Heavy cardboard or mounted board
+- **Dice**: 4 standard six-sided dice (one per ring)
+- **Unit Tokens**: Double-sided tokens for each player
+  - **Per Player**: 60 tokens minimum (20 Dummy, 15 Infantry, 10 Cavalry, 8 Archers, 5 Artillery, 2 Knights)
+  - **Material**: Thick cardboard or plastic tokens
+  - **Size**: 0.75" diameter recommended
+- **Capital Tokens**: Identical upside-down tokens for capital/decoy placement
+  - **Per Player**: 15 tokens (1 actual capital + 14 decoys)
+- **Gold Tokens**: Poker chips or coins for currency tracking
+  - **Denominations**: 1, 5, 10, 25 gold values
+  - **Total**: 500+ gold tokens
+- **Scout Tokens**: 2 per player (different from unit tokens)
+  - **Total**: 8 tokens (distinct design from other components)
+- **Terrain Cards**: 24 cards for random terrain assignment
+  - **Distribution**: 6 Plains, 6 Forest, 6 Hills, 6 Desert
+- **Player Aid Cards**: Reference sheets with unit stats and turn sequence
+  - **Per Player**: 1 double-sided reference card
+- **City Ownership Markers**: Color-coded tokens to mark controlled cities and hide capital tokens
+  - **Per Player**: 25 ownership rings (one per city)
+  - **Colors**: Red, Blue, Green, Yellow player colors
+
+### Optional Components
+- **Battle Victory Tracker**: To track wins toward victory condition
+  - **Design**: Track with markers 0-10 for each player
+- **Turn Order Marker**: To track whose turn it is
+- **Treasury Tracking Sheets**: Paper sheets to track gold accumulation
+- **Timer**: Optional 5-minute turn timer for competitive play
+
+### Setup Materials
+- **Dice Assignment Chart**: Shows which cities get which dice numbers
+- **Setup Randomizer**: Cards or app for terrain/dice assignment
+- **Player Color Assignment**: Method to determine player colors
+
+## Bluffing and Hidden Information
+
+### Token System
+- All unit tokens identical on reverse side with Troop type identifier (Infantry, Cavalry, Artillery, Archers, Knights)
+- Players can bluff unit strength and composition.
+- Dummy tokens essential for deception.
+
+### Scouting
+- Limited scout tokens (2 per player) for intelligence gathering
+- Scout action reveals enemy strength at a city.
+- Use strategically to verify threats or call bluffs.
+
+## Capital System
+
+### Capital Basics
+- **Capital Establishment**: Can only establish capital after capturing your 3rd city
+- **Placement Bonus**: Receive 20 gold immediately when first establishing your capital
+- **Capital Marker**: Special upside-down token that looks identical to army tokens
+- **Hidden Placement**: Capital token is placed under your city ownership marker
+- **Single Capital**: Each player has exactly one capital once established
+- **No Starting Capital**: Game begins with no established capitals
+- **Treasury Storage**: Capital city stores your accumulated unused gold (treasury)
+
+### Treasury System
+- **Treasury Definition**: Accumulated unused gold stored at your capital location
+- **Treasury Mechanics**: All gold you earn but don't spend immediately goes to your capital's treasury
+- **Treasury Access**: Can only spend treasury gold during your turn, like regular gold
+- **Treasury Security**: Treasury is only vulnerable when capital is attacked/captured
+- **Treasury Transfer**: When capital is relocated, treasury moves with it
+- **Starting Treasury**: Begins empty when capital is first established
+
+### Capital Movement and Concealment
+**Establishing Your Capital (After 3rd City Capture):**
+- **Trigger**: Available immediately after capturing your 3rd city
+- **Placement**: Choose any city you control as your capital
+- **Immediate Bonus**: Receive 20 gold instantly upon establishment
+- **One-Time Bonus**: 20 gold bonus only applies to first capital establishment
+
+**During Your Turn (After Capital Established):**
+- **Place Decoy Tokens**: Can place identical upside-down tokens in any cities you control
+- **Move Capital**: Can relocate your actual capital token to any controlled city
+- **Capital Relocation**: Can change capital location on any subsequent turn
+- **Token Appearance**: All capital/decoy tokens look identical (upside-down army tokens)
+- **Hidden Identity**: Tokens are concealed under city ownership color markers
+- **Unlimited Decoys**: No limit on number of decoy capital tokens you can place
+
+### Capital Attack Consequences
+**When Your Capital is Successfully Defended:**
+- **Defense Reward**: Defending player receives 5 gold immediately
+- **Attacker Penalty**: Attacking player pays 5 gold to defender
+- **Total Gain**: Successful defense results in 10 gold swing (5 gained + 5 from opponent)
+- **Treasury Safe**: Capital treasury remains intact when successfully defended
+
+**When Your Capital City is Captured:**
+- **Base Payment**: Captured player pays 10 gold to the conquering player
+- **Treasury Plunder**: Conquering player takes 50% of captured capital's treasury
+- **Payment Timing**: Occurs only when capital city is successfully captured
+- **Treasury Loss**: Remaining 50% of treasury is lost/destroyed
+- **Insufficient Gold**: If you have less than 10 gold, pay all remaining gold
+- **Capital Lost**: Must re-establish capital in different controlled city (no bonus)
+- **Capital Revealed**: Capital token is revealed when city is captured
+
+**Important Notes:**
+- **Attack vs Capture**: Simply attacking capital city triggers defense mechanics
+- **Defense Success**: Successfully defending capital earns significant reward
+- **Capture Required**: Base payment + treasury plunder only occurs when attacker wins combat and takes city
+
+### Capital Strategic Value
+**Benefits:**
+- **Misdirection**: Forces enemies to guess your true capital location
+- **Treasury Storage**: Secure location for accumulated wealth
+- **Defense Rewards**: Successfully defending capital provides significant gold gain (10 gold swing)
+- **Economic Fortress**: Treasury provides substantial economic advantage when protected
+
+**Risks:**
+- **High Stakes**: Capital capture results in major economic damage (base payment + 50% treasury loss)
+- **Target Priority**: Capitals become extremely high-value targets due to treasury plunder
+- **All-or-Nothing**: Treasury security depends entirely on capital defense
+- **Concentration Risk**: Storing all wealth in one location creates vulnerability
+
+### Capital Rules
+- **Establishment Requirement**: Must capture 3 cities before establishing capital
+- **First Placement**: Choose any controlled city as capital after 3rd city capture
+- **Placement Bonus**: Receive 20 gold one-time bonus upon first establishment
+- **Movement Restrictions**: Can only place capital in cities you control
+- **Relocation Freedom**: Can change capital location on any turn after establishment
+- **Token Limit**: Must have enough tokens to place decoys (use dummy tokens if needed)
+- **Revelation**: Capital is only revealed when city is captured or game ends
+- **Re-establishment**: If capital city is lost, must immediately choose new capital (no bonus)
+- **No Early Capital**: Cannot establish capital until achieving 3-city requirement
+
+## Strategic Depth
+
+### Multiple Viable Approaches
+- **Economic Rush**: Focus on high-income outer ring cities
+- **Central Push**: Fight for inner ring early to access Delhi
+- **Terrain Specialist**: Build armies suited for specific terrain types
+- **Bluff Master**: Use dummy tokens and misdirection extensively
+
+## Accessibility and Inclusive Design
+
+### Colorblind Accessibility
+- **Alternative Markers**: Use shapes/patterns in addition to colors
+- **High Contrast**: Ensure sufficient contrast between player colors
+- **Color Combinations**: Avoid red/green combinations for markers
+
+### Physical Accessibility
+- **Large Components**: Provide larger token option for dexterity issues
+- **Magnetic Board**: Optional magnetic pieces for stability
+- **Digital Aid**: Companion app for gold/victory tracking
+
+### Learning Support
+- **Quick Reference**: Single-page rules summary
+- **Tutorial Scenario**: Simplified 2-player learning game
+- **Video Guide**: QR code link to rules explanation video
+
+## Technology Integration
+
+### Digital Implementation
+- **Streamlit Simulation**: Web-based version available for online play
+- **Physical-Digital Sync**: Rules designed to work identically in both formats
+- **Hybrid Play**: Some players physical, others digital in same game
+
+### Online Multiplayer
+- **Remote Play**: Players can join from different locations
+- **Synchronous Turns**: Real-time play with turn timers
+- **Asynchronous Option**: Play-by-email variant for longer games
+
+### Automation Features
+- **Dice Rolling**: Automatic random dice rolls
+- **Gold Calculation**: Automated payout distribution
+- **Victory Detection**: Automatic win condition checking
+- **Rules Enforcement**: Prevents illegal moves automatically
+
+### Physical Game Enhancements
+- **QR Codes**: Quick access to digital rules and clarifications
+- **Mobile Calculator**: Gold and combat calculation aid
+- **Setup Randomizer**: App for terrain and dice assignment
+- **Victory Tracker**: Digital scoreboard for multiple games
+
+## Edge Cases and FAQ
+
+### Elimination and Bankruptcy
+- **Out of Gold**: If you cannot afford actions, you can still move units and attack
+- **No Units**: If you lose all units, you can still buy new ones if you have gold
+- **Complete Loss**: If you have no units AND no gold, you are eliminated
+- **Elimination**: Eliminated players' cities become neutral, accumulated gold remains
+- **Re-entry**: Eliminated players cannot return to the game
+
+### Combat Edge Cases
+- **Attacking Own Cities**: Not allowed
+- **Multi-City Attacks**: Cannot combine units from multiple cities in one attack
+- **Retreating**: No retreat once combat is declared
+- **Simultaneous Attacks**: Resolve in turn order
+- **Empty City Defense**: Cannot defend empty cities (automatic capture)
+
+### Gold and Economy
+- **Negative Gold**: Cannot go below 0 gold
+- **Gold Limit**: No maximum gold limit
+- **Shared Cities**: Only one player can control a city at a time
+- **Instant Victory**: Victory is checked immediately when conditions are met
+- **Insufficient Funds**: Cannot take actions requiring more gold than you have
+
+### Territory and Unit Management
+- **Voluntary Abandonment**: Can voluntarily leave cities unoccupied by moving all units out
+- **Abandoned City Gold**: Gold accumulated in abandoned cities remains there
+- **Unit Token Shortage**: If you run out of physical tokens, use substitutes or track on paper
+- **Unit Gifts**: Cannot give units to other players
+- **City Gifts**: Cannot transfer city control to other players
+- **Unit Destruction**: Can voluntarily discard your own units (free action)
+
+### Special Situations
+- **Tie Breaking**: If multiple players achieve victory simultaneously, player whose turn it is wins
+- **Maximum Game Length**: Game ends after 20 rounds if no victory achieved (highest gold wins)
+- **Dice Results**: If same number appears on multiple dice, multiple cities get payouts
+- **Starting Knight**: The starting Knight can be used immediately, no terrain requirement
+
+### Turn Management
+- **Action Repetition**: Can perform the same action multiple times in one turn
+- **Action Interruption**: Cannot take back actions once declared and resolved
+- **Turn Time Limits**: Optional 5-minute timer per player turn (recommended for tournaments)
+- **Action Sequence**: Actions resolve immediately when declared (no stacking)
+- **Turn Order Changes**: Turn order remains constant throughout the game
+- **Missed Turns**: If player is absent, their turn is skipped entirely
+
+### Setup and Restart
+- **Setup Time**: Allow 15-20 minutes for initial game setup
+- **Dice Numbering**: Assign dice numbers 1-6 randomly to cities in each ring
+- **Color Assignment**: Players choose colors in turn order (first pick for first player)
+- **Game Restart**: All components reset to initial state, re-randomize terrain/dice
+- **Learning Game**: Recommended to play one practice round for new players
+
+### Capital Edge Cases
+- **Capital Establishment**: Cannot establish capital until you control 3 cities total
+- **Capital in Lost City**: If you lose control of your capital city, must immediately choose new capital from remaining controlled cities (no bonus)
+- **No Controlled Cities**: If you lose all cities, capital is destroyed and cannot be re-established until 3-city requirement met again
+- **Scout vs Capital**: Scout tokens cannot reveal capital location - only reveals army units  
+- **Capital Defense Payment**: 5 gold reward + 5 gold from attacker when successfully defending capital
+- **Capital Capture Payment**: 10 gold base payment + 50% treasury plunder only when capital city is successfully captured
+- **Multiple Establishments**: Can only receive 20 gold bonus once per game (first establishment only)
+- **Re-establishment**: Choosing new capital after losing previous one provides no gold bonus
+- **Treasury Transfer**: When relocating capital, treasury automatically moves to new location
+- **Pre-Capital Treasury**: Gold earned before capital establishment stored normally (not in treasury)
+- **Treasury Access**: Can only access treasury gold during your own turn
+- **Insufficient Defense Payment**: If attacker cannot pay 5 gold when losing capital attack, they pay all remaining gold

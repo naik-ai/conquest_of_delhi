@@ -15,6 +15,7 @@ pillow = "==11.2.1"
 svgwrite = "==1.4.3"
 bs4 = "==0.0.2"
 requests = "==2.32.3"
+plotly = ">=5.0.0"
 
 [dev-packages]
 

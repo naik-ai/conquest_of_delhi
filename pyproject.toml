@@ -1,28 +1,14 @@
 [project]
-name = "board_game"
-version = "0.1.0"
-description = "28 Ways to Delhi - Board Game Simulation System"
-readme = "README.md"
-license = { text = "MIT" }
+name = "conquest-of-delhi"
+version = "1.0.0"
+description = "Conquest of Delhi - Interactive Board Game Simulator"
 requires-python = ">=3.12"
 
 dependencies = [
-    "streamlit>=1.28.0",
-    "svgwrite>=1.4.3",
-    "cairosvg>=2.7.0",
-    "pillow>=10.0.0",
+    "streamlit>=1.30.0",
+    "matplotlib>=3.10.0",
     "pandas>=2.0.0",
-    "plotly>=5.15.0",
-    "numpy>=1.24.0",
-]
-
-[build-system]
-requires = ["setuptools>=61.0", "wheel"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["src*"]
-
-[tool.setuptools.package-dir]
-"" = "." 
+    "numpy>=2.0.0",
+    "plotly>=6.1.2",
+    "pytest>=8.4.0",
+] 

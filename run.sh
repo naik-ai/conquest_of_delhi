@@ -1,9 +1,19 @@
 #!/bin/bash
 
-# Install dependencies if not already installed
-echo "Installing dependencies with uv..."
-uv pip install -r requirements.txt
+# Conquest of Delhi - Application Launcher (uv)
+echo "🏛️ Starting Conquest of Delhi with uv..."
 
-# Run the Streamlit application
-echo "Starting Streamlit application..."
-uv run streamlit run src/ui/app.py --server.port=8501 
+# Navigate to project directory
+cd "$(dirname "$0")"
+
+# Sync dependencies if needed
+echo "🔧 Syncing dependencies..."
+uv sync
+
+# Run the application
+echo "🚀 Starting Streamlit application..."
+echo "📱 Open your browser to: http://localhost:8501"
+echo "⏹️  Press Ctrl+C to stop"
+echo ""
+
+uv run streamlit run app.py --server.port 8501 

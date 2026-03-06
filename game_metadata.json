@@ -1,0 +1,947 @@
+{
+  "game_info": {
+    "name": "The Next Empire",
+    "subtitle": "Simplified Strategic Board Game",
+    "version": "2.0",
+    "players": {
+      "min": 2,
+      "max": 6
+    },
+    "duration_minutes": {
+      "min": 60,
+      "max": 90
+    },
+    "age_requirement": {
+      "min": 12
+    },
+    "complexity": "medium"
+  },
+  
+  "board_structure": {
+    "description": "Configurable ring-based structure with Delhi as blank center",
+    "ring_concept": "Concentric rings around Delhi with customizable city counts - Delhi provides no income",
+    "city_name_rules": {
+      "uniqueness_required": true,
+      "assignment_order": "metadata_first_then_generated",
+      "generation_pattern": "RingX_City_Y_Z",
+      "delhi_always_included": true,
+      "description": "All city names must be unique across the entire board"
+    },
+    "rings": {
+      "0": {
+        "cities": ["Delhi"],
+        "income": 0,
+        "description": "Blank center - no income generation"
+      },
+      "1": {
+        "cities": ["Kanpur", "Lucknow", "Jaipur", "Agra", "Meerut", "Faridabad"],
+        "income": 10,
+        "description": "First ring around Delhi - configurable 3-12 cities"
+      },
+      "2": {
+        "cities": ["Ghaziabad", "Ludhiana", "Surat", "Pune", "Nashik", "Indore", "Bhopal", "Patna", "Chennai", "Kolkata", "Mumbai", "Bengaluru"],
+        "income": 7,
+        "description": "Second ring - configurable 6-24 cities"
+      },
+      "3": {
+        "cities": ["Vadodara", "Rajkot", "Amritsar", "Nagpur", "Thane", "Visakhapatnam", "Dhanbad", "Srinagar", "Aurangabad", "Coimbatore", "Raipur", "Kochi", "Mysore", "Bhubaneswar", "Chandigarh", "Varanasi", "Pimpri-Chinchwad", "Ahmedabad"],
+        "income": 5,
+        "description": "Third ring - configurable 6-36 cities"
+      }
+    },
+    "total_cities": "variable_based_on_configuration",
+    "configurable": true,
+    "min_cities_per_ring": 1,
+    "max_cities_per_ring": 36,
+    "flexible_structure": true
+  },
+
+  "terrain_types": {
+    "plains": {
+      "id": 0,
+      "name": "Plains",
+      "color": "light_green",
+      "background_color": "#90EE90",
+      "city_count": 9,
+      "favored_units": ["artillery", "archers"],
+      "description": "Favors Artillery and Archers"
+    },
+    "forest": {
+      "id": 1,
+      "name": "Forest", 
+      "color": "dark_green",
+      "background_color": "#006400",
+      "city_count": 9,
+      "favored_units": ["infantry"],
+      "description": "Favors Infantry"
+    },
+    "hills": {
+      "id": 2,
+      "name": "Hills",
+      "color": "brown", 
+      "background_color": "#8B4513",
+      "city_count": 9,
+      "favored_units": ["infantry", "archers"],
+      "penalties": ["cavalry"],
+      "description": "Favors Archers (reduced Cavalry effectiveness)"
+    },
+    "desert": {
+      "id": 3,
+      "name": "Desert",
+      "color": "grey",
+      "background_color": "#A0A0A0",
+      "city_count": 9,
+      "favored_units": ["cavalry", "infantry", "archers"],
+      "description": "Favors Cavalry and Infantry"
+    }
+  },
+
+  "unit_types": {
+    "dummy": {
+      "id": 0,
+      "name": "Dummy",
+      "symbol": "👻",
+      "text_symbol": "(blank)",
+      "base_power": 0,
+      "cost": 0,
+      "terrain_bonuses": {},
+      "can_buy": false,
+      "role": "deception",
+      "description": "Used for bluffing and deception"
+    },
+    "infantry": {
+      "id": 1,
+      "name": "Infantry",
+      "symbol": "🚶‍♂️", 
+      "text_symbol": "*",
+      "base_power": 2,
+      "cost": 2,
+      "terrain_bonuses": {
+        "forest": 4,
+        "hills": 4
+      },
+      "can_buy": true,
+      "role": "attack_defense",
+      "description": "Versatile Ground Forces - Most cost-effective unit"
+    },
+    "cavalry": {
+      "id": 2,
+      "name": "Cavalry",
+      "symbol": "🐎",
+      "text_symbol": "+",
+      "base_power": 2,
+      "cost": 3,
+      "terrain_bonuses": {
+        "desert": 6
+      },
+      "terrain_penalties": {
+        "hills": 1
+      },
+      "can_buy": true,
+      "role": "attack_defense",
+      "description": "Mobile Strike Force - Fast-moving units"
+    },
+    "artillery": {
+      "id": 3,
+      "name": "Artillery", 
+      "symbol": "💣",
+      "text_symbol": ">",
+      "base_power": 2,
+      "cost": 5,
+      "terrain_bonuses": {
+        "plains": 8
+      },
+      "defensive_bonus": {
+        "plains": 10,
+        "other": 2
+      },
+      "can_buy": true,
+      "role": "defense_specialist",
+      "description": "Defensive Powerhouse - Expensive elite units specializing in defensive warfare"
+    },
+    "archers": {
+      "id": 4,
+      "name": "Archers",
+      "symbol": "🏹",
+      "text_symbol": "@",
+      "base_power": 2,
+      "cost": 2,
+      "terrain_bonuses": {
+        "plains": 4,
+        "desert": 4
+      },
+      "can_buy": true,
+      "role": "attack_defense",
+      "description": "Flexible Ranged Support - Affordable versatile units"
+    },
+    "knights": {
+      "id": 5,
+      "name": "Knights",
+      "symbol": "⚔️",
+      "text_symbol": "♔",
+      "base_power": 0,
+      "cost": 10,
+      "terrain_bonuses": {
+        "all": 10
+      },
+      "can_buy": true,
+      "purchase_requirement": {
+        "same_terrain_cities": 3
+      },
+      "role": "elite",
+      "description": "Elite Cavalry - Premium units with exceptional power"
+    }
+  },
+
+  "starting_resources": {
+    "gold": 20,
+    "units": {
+      "infantry": 5,
+      "archers": 5,
+      "cavalry": 5,
+      "artillery": 1,
+      "knights": 1
+    },
+    "scout_tokens": 2,
+    "capital_tokens": 1,
+    "decoy_tokens": 14,
+    "starting_ring": 3,
+    "starting_placement_rules": {
+      "must_place_all_units": true,
+      "units_go_to_starting_city": true,
+      "gold_starts_as_active_gold": true,
+      "scout_tokens_available_immediately": true,
+      "capital_token_hidden_until_established": true,
+      "decoy_tokens_identical_to_capital": true
+    },
+    "resource_constraints": {
+      "gold_cannot_go_negative": true,
+      "units_lost_if_not_placed": false,
+      "scout_tokens_non_replenishable": true,
+      "capital_establishment_once_per_game": true
+    }
+  },
+
+  "game_costs": {
+    "city_claim": {
+      "base_cost": 10,
+      "ring_multipliers": {
+        "ring_3": 1,
+        "ring_2": 2,
+        "ring_1": 3
+      },
+      "calculated_costs": {
+        "ring_3_cities": 10,
+        "ring_2_cities": 20,
+        "ring_1_cities": 30
+      },
+      "payment_required": {
+        "after_battle_victory": true,
+        "for_neutral_city_claim": true,
+        "description": "Cost must be paid even after winning a battle to claim the city"
+      }
+    },
+    "scout_action": 0,
+    "move_units": 0,
+    "reorganize_units": 0
+  },
+
+  "movement_rules": {
+    "adjacency_required": true,
+    "must_control_origin": true,
+    "can_move_through_neutral": false,
+    "cannot_move_through_enemy": true,
+    "range_limit": 1,
+    "army_movement_restrictions": {
+      "one_move_per_army_per_turn": true,
+      "army_moves_as_unit": true,
+      "can_split_before_movement": true,
+      "split_armies_each_get_one_move": true,
+      "cannot_move_then_split_then_move_again": true
+    },
+    "reorganization_rules": {
+      "within_city_allowed": true,
+      "cross_city_not_allowed": true,
+      "must_reorganize_before_movement": true,
+      "reorganization_cost": 0
+    }
+  },
+
+  "capital_system": {
+    "establishment_bonus": 15,
+    "min_cities_required": 4,
+    "additional_benefits": {
+      "treasury_access": true,
+      "centralized_resource_management": true,
+      "enhanced_defense_bonus": 2,
+      "battle_initiation_capability": true
+    },
+    "description": "Establish capital for centralized resource management and enhanced strategic capabilities"
+  },
+
+  "combat_rules": {
+    "tie_goes_to": "defender",
+    "unit_cancellation": true,
+    "unit_cancellation_type": "same_type_first",
+    "loser_loses": "all",
+    "winner_casualties": "equal_to_loser_remaining",
+    "casualty_selection": "winner_chooses",
+    "empty_city_auto_capture": true,
+    "all_dummy_result": "defender_wins",
+    "mutual_destruction": "original_controller_keeps",
+    "no_retreat": true,
+    "power_calculation_order": ["base", "terrain", "defensive"],
+    "capital_required_for_battle": true,
+    "delhi_special_status": {
+      "attackable": false,
+      "description": "Delhi cannot be attacked or captured by any player - it remains permanently neutral"
+    },
+    "description": "Must have established capital to initiate battles",
+    "hidden_information": {
+      "enemy_unit_composition": "hidden",
+      "enemy_unit_types": "hidden",
+      "enemy_combat_strength": "hidden",
+      "visible_information": "total_token_count_only",
+      "revelation_methods": ["scout_action", "battle_engagement"],
+      "dummy_token_deception": true,
+      "description": "Players can see number of enemy tokens but not their types or actual combat value"
+    },
+    "deception_mechanics": {
+      "dummy_tokens": {
+        "visibility": "identical_to_real_tokens",
+        "combat_value": 0,
+        "cost": 0,
+        "unlimited_deployment": false,
+        "purpose": "mislead_enemy_strength_assessment",
+        "detection": "only_during_battle_or_scout"
+      },
+      "bluffing_strategies": {
+        "token_count_inflation": "use_dummies_to_appear_stronger",
+        "strength_concealment": "hide_real_units_among_dummies",
+        "misdirection": "deploy_large_dummy_armies_as_decoys"
+      }
+    }
+  },
+
+  "information_visibility": {
+    "public_information": {
+      "city_ownership": "visible_to_all",
+      "city_terrain": "visible_to_all",
+      "city_income": "visible_to_all",
+      "dice_numbers": "visible_to_all",
+      "total_token_count_per_city": "visible_to_all",
+      "player_gold": "hidden_from_others",
+      "player_treasury": "hidden_from_others",
+      "capital_location": "hidden_until_revealed"
+    },
+    "hidden_information": {
+      "unit_composition": "hidden_from_enemies",
+      "unit_types_in_cities": "hidden_from_enemies",
+      "actual_combat_strength": "hidden_from_enemies",
+      "dummy_vs_real_tokens": "hidden_from_enemies",
+      "capital_establishment": "hidden_until_used_in_battle",
+      "treasury_amount": "hidden_from_enemies",
+      "strategy_weights": "hidden_from_enemies"
+    },
+    "information_gathering": {
+      "scout_action": {
+        "reveals": "unit_types_and_counts",
+        "does_not_reveal": "dummy_vs_real_distinction",
+        "cost": "1_scout_token",
+        "limitation": "non_replenishable_tokens"
+      },
+      "battle_engagement": {
+        "reveals": "actual_combat_strength",
+        "reveals_during": "combat_resolution",
+        "mutual_revelation": true
+      }
+    },
+    "strategic_implications": {
+      "uncertainty_principle": "decisions_made_with_incomplete_information",
+      "deception_value": "dummy_tokens_create_strategic_ambiguity",
+      "information_economy": "scouting_vs_risk_tradeoff",
+      "bluffing_meta": "psychological_warfare_through_token_deployment"
+    }
+  },
+
+  "victory_conditions": {
+    "battle_master": {
+      "threshold": 15,
+      "description": "Win 15 battles as the attacker (any combination of city captures and defensive victories)"
+    },
+    "territorial_control": {
+      "threshold": 18,
+      "description": "Control 18 or more cities simultaneously"
+    },
+    "eliminated_conditions": {
+      "all_other_players_eliminated": true,
+      "description": "Last player remaining wins"
+    },
+    "removed_conditions": {
+      "road_limits": "removed",
+      "wealth_accumulation": "removed",
+      "delhi_conquest": "removed",
+      "note": "Road building, pure wealth victory paths, and Delhi conquest have been eliminated"
+    }
+  },
+
+  "turn_structure": {
+    "actions_per_turn": "unlimited_within_phase_constraints",
+    "turn_order": "clockwise",
+    "mandatory_phase_sequence": [
+      "combat_and_movement_phase",
+      "gold_collection_phase", 
+      "army_purchase_phase"
+    ],
+    "phase_details": {
+      "combat_and_movement_phase": {
+        "description": "Player chooses ONE of: Attack cities, Move armies, or Scout",
+        "options": [
+          "attack_cities",
+          "move_armies", 
+          "scout_action"
+        ],
+        "limitation": "can_only_choose_one_option_per_turn",
+        "attack_rules": {
+          "unlimited_attacks": true,
+          "must_pay_claim_cost": "after_each_victory",
+          "can_attack_multiple_cities": true,
+          "restriction": "each_attacking_army_can_only_attack_once_per_turn"
+        },
+        "movement_rules": {
+          "per_army_limitation": "one_city_movement_per_army_per_turn",
+          "multiple_armies": "each_army_at_different_cities_can_move_independently",
+          "single_army_restriction": "army_at_one_city_can_only_move_to_one_adjacent_city",
+          "example": "If player has armies at City A and City B, army at A can move to adjacent city, and army at B can move to different adjacent city",
+          "cannot_split_and_move": "cannot_split_army_and_move_parts_to_different_cities",
+          "movement_distance": 1,
+          "must_be_adjacent": true
+        },
+        "scout_rules": {
+          "cost": 0,
+          "reveals": "army_composition_only_not_capitals",
+          "tokens_consumed": 1,
+          "non_replenishable": true,
+          "can_scout_multiple_cities": "if_have_multiple_tokens"
+        }
+      },
+      "gold_collection_phase": {
+        "description": "Collect all accumulated gold from controlled cities and other sources",
+        "mandatory": true,
+        "sources": [
+          "accumulated_gold_at_controlled_cities",
+          "dice_roll_payouts_if_applicable",
+          "plunder_from_captured_cities_this_turn",
+          "capital_establishment_bonus_if_applicable"
+        ],
+        "collection_rules": {
+          "automatic_collection": "from_all_controlled_cities",
+          "destination": "treasury_if_capital_exists_else_active_gold",
+          "timing": "after_all_combat_and_movement_resolved"
+        }
+      },
+      "army_purchase_phase": {
+        "description": "Purchase new army tokens using available gold",
+        "optional": true,
+        "purchase_rules": {
+          "spend_from": "active_gold_or_treasury_if_available",
+          "placement": "must_place_in_controlled_cities_immediately",
+          "unlimited_purchases": "subject_to_gold_availability",
+          "special_units": {
+            "knights": "require_3_same_terrain_cities_controlled"
+          }
+        },
+        "buying_restrictions": {
+          "must_have_capital_for_treasury_access": true,
+          "can_only_buy_during_own_turn": true,
+          "cannot_buy_if_no_gold": true
+        }
+      }
+    },
+    "turn_completion": {
+      "phases_must_be_completed_in_order": true,
+      "cannot_skip_gold_collection": true,
+      "can_skip_army_purchase": true,
+      "turn_ends_after_army_purchase_phase": true
+    },
+    "global_turn_rules": {
+      "dice_rolling": "occurs_at_start_of_each_round_before_first_player",
+      "victory_check": "after_each_completed_turn",
+      "turn_time_limit": "optional_5_minutes",
+      "no_action_takebacks": true,
+      "simultaneous_actions": false
+    },
+    "movement_detailed_rules": {
+      "army_definition": "all_units_at_same_city_move_together",
+      "splitting_armies": {
+        "allowed": true,
+        "timing": "during_reorganization_before_movement",
+        "limitation": "split_army_parts_each_limited_to_one_move"
+      },
+      "reorganization": {
+        "allowed": "before_movement_within_same_city",
+        "cross_city_reorganization": "not_allowed_requires_movement",
+        "cost": 0
+      },
+      "movement_examples": {
+        "example_1": "Player has 10 infantry at City A - can move all 10 to adjacent City B",
+        "example_2": "Player has armies at City A and City C - army at A can move to adjacent city, army at C can move to different adjacent city",
+        "example_3": "Player splits 10 infantry at City A into 6+4 - the 6-unit group can move to City B, the 4-unit group can move to City D",
+        "example_4": "Army at City A cannot move to City B and then to City C in same turn"
+      }
+    }
+  },
+
+  "dice_system": {
+    "dice_count": 4,
+    "dice_faces": 6,
+    "rings_with_dice": [1, 2, 3],
+    "rolling_player_rotation": true,
+    "multiple_same_numbers": "multiple_payouts"
+  },
+
+  "economic_system": {
+    "active_gold": "immediate_spending_before_capital",
+    "treasury_gold": "attached_to_capital_after_establishment",
+    "gold_spending_timing": "during_own_turn_only",
+    "treasury_mechanics": {
+      "pre_capital": "all_income_goes_to_active_gold",
+      "post_capital": "all_income_goes_to_treasury_at_capital",
+      "capital_transfer": "existing_gold_moves_to_treasury_on_establishment",
+      "spending_access": "can_spend_treasury_gold_during_turn",
+      "treasury_location": "physically_stored_at_capital_city"
+    },
+    "plunder_mechanics": {
+      "available": true,
+      "source": "captured_cities",
+      "destination": "treasury_if_capital_exists_else_active_gold"
+    },
+    "income_sources": [
+      "dice_payouts",
+      "plunder_from_captures", 
+      "accumulated_gold_from_neutral_cities",
+      "capital_defense_rewards",
+      "capital_establishment_bonus"
+    ],
+    "gold_accumulation": {
+      "at_neutral_cities": true,
+      "unlimited_storage": true,
+      "claimed_with_city": true,
+      "destination": "treasury_if_capital_exists_else_active_gold"
+    },
+    "treasury_vulnerability": {
+      "lost_on_capital_capture": "50_percent",
+      "moves_with_capital_relocation": true,
+      "secure_when_capital_defended": true
+    }
+  },
+
+  "setup_procedures": {
+    "sequence": [
+      "determine_player_order",
+      "choose_starting_cities", 
+      "place_starting_units",
+      "assign_terrain",
+      "assign_dice_numbers"
+    ],
+    "player_order_method": "dice_roll_highest_first",
+    "terrain_assignment": "random_shuffle_cards",
+    "dice_assignment": "random_1_to_6_per_ring",
+    "initial_city_state": "neutral_no_gold",
+    "setup_time_minutes": {"min": 15, "max": 20}
+  },
+
+  "validation_rules": {
+    "player_count": {
+      "min": 2,
+      "max": 4
+    },
+    "city_distribution": {
+      "total": 37,
+      "ring_0": 1,
+      "ring_1": 6,
+      "ring_2": 12, 
+      "ring_3": 18
+    },
+    "city_names": {
+      "uniqueness_required": true,
+      "no_duplicates_allowed": true,
+      "delhi_reserved": true,
+      "dynamic_assignment": true,
+      "prefer_metadata_names": true,
+      "fallback_generation": "automatic_unique_names"
+    },
+    "terrain_distribution": {
+      "total_terrain_cities": 36,
+      "plains": 9,
+      "forest": 9,
+      "hills": 9,
+      "desert": 9,
+      "unassigned": 1
+    },
+    "dice_assignment": {
+      "faces_per_ring": 6,
+      "unique_faces_per_ring": true,
+      "range": [1, 6]
+    },
+    "starting_cities": {
+      "ring": 3,
+      "unique_per_player": true,
+      "max_players_per_city": 1
+    },
+    "gold_constraints": {
+      "min": 0,
+      "max": "unlimited",
+      "cannot_go_negative": true
+    },
+    "unit_constraints": {
+      "max_per_city": "unlimited",
+      "can_split_stacks": true,
+      "move_range": 1
+    },
+    "combat_constraints": {
+      "attack_from_single_city": true,
+      "must_be_adjacent": true,
+      "no_retreat": true
+    },
+    "capital_constraints": {
+      "establishment_min_cities": 3,
+      "one_per_player": true,
+      "must_be_in_controlled_city": true,
+      "bonus_once_per_game": true
+    }
+  },
+
+  "edge_cases": {
+    "elimination": {
+      "condition": "no_units_and_no_gold",
+      "cities_become": "neutral",
+      "accumulated_gold": "remains_at_cities",
+      "no_re_entry": true
+    },
+    "bankruptcy": {
+      "out_of_gold": "can_still_move_and_attack",
+      "no_units": "can_buy_if_have_gold",
+      "insufficient_funds": "cannot_take_expensive_actions"
+    },
+    "territory_management": {
+      "voluntary_abandonment": true,
+      "abandoned_city_gold": "remains_there",
+      "unit_gifts": false,
+      "city_gifts": false,
+      "voluntary_unit_destruction": true
+    },
+    "combat_edge_cases": {
+      "attacking_own_cities": false,
+      "multi_city_attacks": false,
+      "simultaneous_attacks": "resolve_in_turn_order",
+      "empty_city_defense": false
+    },
+    "special_situations": {
+      "tie_breaking": "current_player_wins",
+      "dice_same_numbers": "multiple_cities_get_payouts",
+      "starting_knight": "no_terrain_requirement"
+    },
+    "turn_management": {
+      "action_repetition": true,
+      "action_interruption": false,
+      "turn_order_changes": false,
+      "missed_turns": "skipped_entirely"
+    },
+    "scout_limitations": {
+      "cannot_reveal_capitals": true,
+      "reveals_army_units_only": true,
+      "non_replenishable": true
+    }
+  },
+
+  "game_flow": {
+    "setup_phases": [
+      "determine_player_order",
+      "choose_starting_cities", 
+      "place_starting_units",
+      "assign_terrain",
+      "assign_dice_numbers"
+    ],
+    "turn_actions": [
+      "combat_and_movement_phase",
+      "gold_collection_phase",
+      "army_purchase_phase"
+    ],
+    "detailed_turn_actions": {
+      "combat_and_movement_phase": [
+        "attack_cities",
+        "move_armies",
+        "scout_cities",
+        "reorganize_units_within_cities"
+      ],
+      "gold_collection_phase": [
+        "collect_accumulated_gold",
+        "receive_dice_payouts",
+        "collect_plunder",
+        "receive_capital_bonuses"
+      ],
+      "army_purchase_phase": [
+        "buy_infantry",
+        "buy_cavalry", 
+        "buy_archers",
+        "buy_artillery",
+        "buy_knights",
+        "establish_capital",
+        "place_purchased_units"
+      ]
+    },
+    "end_game_triggers": [
+      "battle_master_victory",
+      "territorial_control_victory",
+      "all_but_one_eliminated"
+    ]
+  },
+
+  "visual_specifications": {
+    "player_colors": ["#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#FECA57", "#FF9FF3"],
+    "city_ownership_indicator": "colored_border_on_square_marker",
+    "starting_city_highlight": "thick_colored_border",
+    "dice_roll_indicator": "number_in_square_brackets",
+    "terrain_colors": {
+      "plains": "#90EE90",
+      "forest": "#006400", 
+      "hills": "#8B4513",
+      "desert": "#D2B48C",
+      "neutral": "#87CEEB"
+    },
+    "connection_styling": {
+      "delhi_roads": {
+        "width": 3.0,
+        "color": "darkblue",
+        "style": "main_arterial"
+      },
+      "inter_ring_roads": {
+        "width": 2.0,
+        "color": "darkgray", 
+        "style": "secondary_road"
+      },
+      "ring_roads": {
+        "width": 1.8,
+        "color": "darkgray",
+        "style": "local_road"
+      }
+    },
+    "board_visuals": {
+      "board_size": 3125,
+      "city_spacing": 4,
+      "city_marker_type": "information_circle",
+      "city_size": {
+        "delhi": 20,
+        "regular": 15
+      },
+      "num_layers": 4,
+      "total_cities": 37,
+      "city_text_size": 10,
+      "background_color": "#f8f9fa"
+    },
+    "city_information_display": {
+      "name_truncation": 8,
+      "show_terrain_initial": true,
+      "show_income": true,
+      "show_dice_number": true,
+      "ownership_border_width": 4,
+      "neutral_border_width": 2
+    },
+    "board_layout": {
+      "delhi_center": true,
+      "concentric_rings": "configurable",
+      "ring_spacing": 4,
+      "layout_pattern": "geometric_radial"
+    },
+    "Ring Structure": "Configurable: Delhi + Ring1(3-12) + Ring2(6-24) + Ring3(6-36) cities"
+  },
+
+  "physical_components": {
+    "game_board": {
+      "dimensions": "24x24_inches_minimum_scalable",
+      "material": "heavy_cardboard_or_mounted_board",
+      "city_layout": "variable_cities_with_terrain_markings"
+    },
+    "dice": {
+      "count": 4,
+      "type": "standard_six_sided",
+      "purpose": "one_per_ring"
+    },
+    "unit_tokens": {
+      "per_player": 60,
+      "breakdown": {
+        "dummy": 20,
+        "infantry": 15,
+        "cavalry": 10,
+        "archers": 8,
+        "artillery": 5,
+        "knights": 1
+      },
+      "size": "0.75_inch_diameter",
+      "material": "thick_cardboard_or_plastic",
+      "design": "double_sided_with_symbols"
+    },
+    "capital_tokens": {
+      "per_player": 15,
+      "breakdown": {
+        "actual_capital": 1,
+        "decoys": 14
+      },
+      "appearance": "identical_upside_down"
+    },
+    "gold_tokens": {
+      "denominations": [1, 5, 10, 25],
+      "total_needed": 500,
+      "type": "poker_chips_or_coins"
+    },
+    "scout_tokens": {
+      "per_player": 2,
+      "total": 8,
+      "design": "distinct_from_other_components"
+    },
+    "terrain_cards": {
+      "total": 36,
+      "distribution": {
+        "plains": 9,
+        "forest": 9,
+        "hills": 9,
+        "desert": 9
+      }
+    },
+    "player_aid_cards": {
+      "per_player": 1,
+      "type": "double_sided_reference_card",
+      "content": "unit_stats_and_turn_sequence"
+    },
+    "city_ownership_markers": {
+      "per_player": 37,
+      "type": "color_coded_rings",
+      "colors": ["red", "blue", "green", "yellow"]
+    }
+  },
+
+  "accessibility_features": {
+    "colorblind_support": {
+      "alternative_markers": "shapes_and_patterns",
+      "high_contrast": true,
+      "avoid_red_green_combinations": true
+    },
+    "physical_accessibility": {
+      "large_components": "optional_larger_tokens",
+      "magnetic_board": "optional_magnetic_pieces",
+      "digital_aid": "companion_app"
+    },
+    "learning_support": {
+      "quick_reference": "single_page_rules_summary",
+      "tutorial_scenario": "simplified_2_player_game",
+      "video_guide": "qr_code_link"
+    }
+  },
+
+  "technology_integration": {
+    "digital_implementation": {
+      "platform": "streamlit_web_based",
+      "physical_digital_sync": true,
+      "hybrid_play": "some_physical_some_digital"
+    },
+    "online_multiplayer": {
+      "remote_play": true,
+      "synchronous_turns": "real_time_with_timers"
+    },
+    "automation_features": [
+      "automatic_dice_rolls",
+      "automated_payout_distribution", 
+      "automatic_win_condition_checking",
+      "illegal_move_prevention"
+    ]
+  },
+
+  "strategic_approaches": {
+    "economic_rush": "focus_on_high_income_outer_ring_cities",
+    "military_dominance": "focus_on_battles_and_territorial_expansion",
+    "terrain_specialist": "build_armies_suited_for_specific_terrain",
+    "bluff_master": "use_dummy_tokens_and_misdirection"
+  },
+
+  "error_codes": {
+    "invalid_player_count": 1001,
+    "invalid_starting_city": 1002,
+    "insufficient_gold": 1003,
+    "invalid_move": 1004,
+    "invalid_attack": 1005,
+    "cannot_claim_city": 1006,
+    "invalid_unit_purchase": 1007,
+    "capital_not_established": 1008,
+    "scout_tokens_exhausted": 1009,
+    "invalid_terrain_distribution": 1010,
+    "invalid_dice_assignment": 1011,
+    "game_already_ended": 1012,
+    "cannot_attack_own_city": 1013,
+    "cannot_retreat": 1014,
+    "insufficient_defense_payment": 1015,
+    "capital_establishment_requirement": 1016
+  },
+
+  "constants": {
+    "total_terrain_cards": 36,
+    "scout_tokens_non_replenishable": true,
+    "knights_exempt_from_terrain_requirement": "starting_only",
+    "treasury_only_accessible_during_turn": true,
+    "victory_check_frequency": "after_each_action",
+    "elimination_threshold": "no_units_and_no_gold",
+    "max_game_length_rounds": 20,
+    "setup_time_minutes": 20,
+    "recommended_play_time": 105,
+    "learning_game_recommended": true
+  },
+
+  "connection_rules": {
+    "type": "dynamic_flexible",
+    "description": "Flexible connections that adapt to configurable ring structures",
+    "delhi_connections": "all_ring_1_cities",
+    "ring_connections": {
+      "same_ring": "2_nearest_neighbors",
+      "cross_ring": "proportional_to_ring_sizes",
+      "adaptive": true
+    },
+    "overlap_prevention": true,
+    "algorithm": "distance_based_with_proportional_mapping",
+    "min_connections_per_city": 2,
+    "max_connections_per_city": 6,
+    "connection_priority": ["delhi_to_ring1", "ring_neighbors", "proportional_cross_ring"],
+    "fallback_method": "ensure_connectivity",
+    "supports_configurable_rings": true,
+    "dynamic_validation": "reasonable_range_2_to_6_connections"
+  },
+
+  "turn_structure_validation": {
+    "phase_sequence_mandatory": true,
+    "cannot_skip_gold_collection": true,
+    "combat_movement_mutually_exclusive": true,
+    "one_action_type_per_combat_phase": true
+  },
+
+  "city_claim_validation": {
+    "ring_based_costs": true,
+    "payment_required_after_battle": true,
+    "ring_3_cost": 10,
+    "ring_2_cost": 20,
+    "ring_1_cost": 30
+  },
+
+  "movement_validation": {
+    "one_move_per_army_maximum": true,
+    "adjacency_required": true,
+    "cannot_move_through_enemy": true,
+    "split_armies_each_limited_to_one_move": true
+  },
+
+  "victory_validation": {
+    "battle_master_threshold": 15,
+    "territorial_control_threshold": 18,
+    "no_wealth_victory": true,
+    "no_road_victory": true,
+    "no_delhi_conquest": true
+  }
+} 

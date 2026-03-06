@@ -1,196 +1,178 @@
-# Conquest of Delhi - Strategic Board Game Simulation
+# Conquest of Delhi
 
-A Streamlit-based simulation and visualization tool for the "Conquest of Delhi" strategic board game based on historical succession struggles in the Delhi Empire.
+**A strategic board game of hidden deployment, bluffing, and territorial conquest set in India.**
 
-## Overview
+Former generals of the Delhi Empire compete for the Peacock Throne after the Emperor's sudden death. Deploy armies across 37 major Indian cities, bluff with dummy tokens, exploit terrain advantages, and outmaneuver your rivals to claim victory.
 
-This application provides a complete digital implementation of the "Conquest of Delhi" board game, featuring:
+## Highlights
 
-- **Strategic Gameplay**: 2-4 players compete as former generals vying for the Peacock Throne
-- **Hidden Deployment**: Bluffing mechanics with face-down unit tokens and truth board verification
-- **Terrain-Based Combat**: Rock-paper-scissors unit matchups with terrain modifiers
-- **City Loyalty System**: Dynamic control mechanics requiring investment to maintain territories
-- **30-Round Campaign**: Time-limited conquest with multiple victory conditions
-- **Interactive Visualization**: Real-time board updates with player dashboards and truth board
+- **Hidden Information Combat** — opponents see your token count, not composition. Bluff with dummy tokens to mislead.
+- **Terrain-Based Strategy** — 4 terrain types (Plains, Forest, Hills, Desert) with unit-specific bonuses up to +10 power.
+- **Ring-Based Board** — 37 cities in concentric rings around Delhi, each ring with different income levels.
+- **Multiple Victory Paths** — win by territorial control (18 cities), battle mastery (15 wins), or elimination.
+- **Capital & Treasury System** — establish a hidden capital for centralized wealth, but risk losing 50% if captured.
+- **AI Simulation** — 4 distinct AI strategies (Economic Rush, Central Push, Terrain Specialist, Bluff Master).
+
+## Quick Start
+
+```bash
+# Prerequisites: Python 3.12+, uv package manager
+
+# Install dependencies
+uv sync
+
+# Run the web application
+uv run streamlit run app.py
+# Opens at http://localhost:8501
+
+# Or use the launcher script
+./run.sh
+```
+
+## Running Simulations
+
+```bash
+# Run a full AI game simulation
+python run_game_simulation.py
+
+# Run game rules validation
+python testing_scripts/test_game_rules_validation.py
+
+# Run comprehensive game validator
+python testing_scripts/comprehensive_game_validator.py
+
+# Run test suite
+pytest tests/
+```
+
+## Game Overview
+
+| Attribute | Details |
+|-----------|---------|
+| **Players** | 2-6 |
+| **Duration** | 60-90 minutes |
+| **Age** | 12+ |
+| **Complexity** | Medium |
+
+### Board Structure
+
+The board consists of concentric rings around Delhi:
+
+| Ring | Cities | Income | Description |
+|------|--------|--------|-------------|
+| **Ring 0** | 1 (Delhi) | 0 gold | Neutral center — cannot be attacked |
+| **Ring 1** | 6 cities | 10 gold | Inner ring — highest income |
+| **Ring 2** | 12 cities | 7 gold | Middle ring |
+| **Ring 3** | 18 cities | 5 gold | Outer ring — starting positions |
+
+### Units
+
+| Unit | Cost | Base Power | Best Terrain | Bonus |
+|------|------|-----------|--------------|-------|
+| Infantry | 2g | 2 | Forest, Hills | +4 |
+| Cavalry | 3g | 2 | Desert | +6 |
+| Artillery | 5g | 2 | Plains | +8 attack, +10 defense |
+| Archers | 2g | 2 | Plains, Desert | +4 |
+| Knights | 10g | 0 | All | +10 (requires 3 same-terrain cities) |
+| Dummy | 0g | 0 | — | Deception only |
+
+### Victory Conditions
+
+| Condition | Requirement |
+|-----------|-------------|
+| **Territorial Control** | Control 18+ cities simultaneously |
+| **Battle Master** | Win 15 battles as attacker |
+| **Last Standing** | Eliminate all opponents |
+
+### Turn Structure
+
+Each turn has 3 mandatory phases in order:
+
+1. **Combat & Movement** — choose ONE: attack, move armies, or scout
+2. **Gold Collection** — collect income from controlled cities + dice payouts
+3. **Army Purchase** — buy new units with available gold (optional)
+
+### Key Mechanics
+
+- **Hidden Deployment**: all tokens look identical face-down. Use dummies to inflate perceived army strength.
+- **Scouting**: 2 non-replenishable scout tokens reveal unit types (but not dummy vs. real).
+- **Capital System**: establish after controlling 4 cities for +15 gold bonus and treasury access. Capital location is hidden using decoy tokens.
+- **Terrain Combat**: unit effectiveness varies dramatically by terrain. Cavalry dominates desert (+6) but suffers in hills (-1).
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|-----------|
+| **Language** | Python 3.12+ |
+| **Web UI** | Streamlit |
+| **Visualization** | Matplotlib, Plotly |
+| **Data** | NumPy, Pandas |
+| **Testing** | Pytest |
+| **Package Manager** | uv |
 
 ## Project Structure
 
 ```
-board_game/
+conquest_of_delhi/
+├── app.py                      # Streamlit application entry point
+├── game_metadata.json          # Complete game configuration (source of truth)
+├── strategy.py                 # AI strategy implementations
+├── map_generator.py            # Map visualization and generation
+├── run_game_simulation.py      # Game simulation runner
+├── pyproject.toml              # Project metadata and dependencies
+├── run.sh                      # Application launcher script
+│
 ├── src/
-│   ├── engine/          # Core game logic (pure Python)
-│   │   ├── models.py    # Game entities: Player, Unit, CityState, GameState
-│   │   └── __init__.py  # Engine exports
-│   └── ui/              # Streamlit user interface
-│       ├── components/  # Board visualization and UI components
-│       │   └── game_board.py  # Interactive game board
-│       └── pages/       # Application pages
-│           └── simulation.py  # Main simulation interface
-├── docs/                # Game documentation including PDR
-├── testing_scripts/     # Testing and utility scripts
-│   └── run_app.py      # Convenient app launcher
-├── board_config.py      # Game configuration and board setup
-├── app.py              # Main Streamlit application
-├── pyproject.toml      # Project configuration
-├── uv.lock            # Locked dependencies
-└── README.md          # This file
+│   ├── engine/                 # Core game engine
+│   │   ├── models.py           # Data models (Player, City, Unit, GameState)
+│   │   ├── game.py             # Game logic and turn management
+│   │   ├── board.py            # Board management and city connections
+│   │   ├── ai.py               # AI decision making
+│   │   ├── simulation.py       # Simulation framework
+│   │   ├── persistence.py      # Save/load game state
+│   │   └── utils.py            # Helper utilities
+│   │
+│   └── ui/                     # Streamlit UI layer
+│       ├── components/         # Reusable UI components
+│       │   ├── board.py        # Board visualization
+│       │   ├── game_board.py   # Board display
+│       │   ├── dice.py         # Dice rolling UI
+│       │   └── player.py       # Player info display
+│       └── pages/              # Application pages
+│           ├── home.py         # Home/overview page
+│           └── simulation.py   # Game simulation page
+│
+├── docs/                       # Documentation (flat structure, snake_case)
+│   ├── game_rules.md           # Complete game rules and mechanics
+│   ├── units_guide.md          # Unit stats, terrain bonuses, and tactics
+│   ├── terrain_system.md       # Terrain types and combat modifiers
+│   ├── victory_conditions.md   # All paths to victory
+│   ├── strategy_guide.md       # In-depth analysis of all 4 AI strategies
+│   ├── quick_reference.md      # Tables and calculations for gameplay
+│   ├── hidden_information.md   # Deception and bluffing mechanics
+│   ├── development_setup.md    # Environment configuration
+│   └── api_reference.md        # Code structure and modules
+│
+├── tests/                      # Test suite (unit, integration, e2e, performance)
+├── testing_scripts/            # Validation and simulation scripts
+├── maps/                       # Saved map configurations
+└── data/                       # Game state snapshots and analysis data
 ```
 
-## Quick Start
+## Documentation
 
-### Prerequisites
+Full documentation is available in the [`docs/`](docs/) directory:
 
-- Python 3.12+
-- [UV](https://docs.astral.sh/uv/) package manager
-- Cairo library (for SVG rendering)
-
-#### Install UV:
-```bash
-# macOS/Linux
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Windows
-powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-
-#### Install Cairo library:
-
-**macOS:**
-```bash
-brew install cairo
-```
-
-**Ubuntu/Debian:**
-```bash
-sudo apt-get install libcairo2-dev
-```
-
-**Windows:**
-Cairo is included with the plotly dependency.
-
-### Installation & Running
-
-#### Option 1: Simple Launcher (Recommended)
-
-```bash
-uv run python testing_scripts/run_app.py
-```
-This automatically syncs dependencies and launches the app.
-
-#### Option 2: Manual UV Commands
-
-1. **Sync dependencies:**
-   ```bash
-   uv sync
-   ```
-
-2. **Run the application:**
-   ```bash
-   uv run streamlit run app.py
-   ```
-
-3. **Open your browser** to http://localhost:8501
-
-### Quick Test
-
-Once running, you can:
-
-1. **Start New Game**: Set up 2-4 players with different strategies
-2. **Deploy Forces**: View hidden unit placement on player dashboards
-3. **Simulate Rounds**: Use the round progression buttons to advance the game
-4. **Monitor Progress**: Track territorial control, loyalty, and victory conditions
-5. **Truth Board**: Game masters can view actual unit deployments
-
-## Game Features
-
-### Core Game Mechanics
-
-- **Hidden Deployment**: Face-down unit tokens with truth board verification
-- **Unit Types**: Infantry, Cavalry, Archers, and Dummy units with unique strengths
-- **Terrain System**: Plains, Forest, Hills, Desert affecting combat outcomes
-- **Loyalty Management**: City control requiring gold investment to maintain
-- **Bluffing & Deception**: Psychological warfare through hidden information
-- **Victory Conditions**: Control Delhi + territorial network, or victory points
-
-### Strategic Elements
-
-- **6 Player Strategies**: Blitz, Economic, Military, Alliance, Deception, Adaptive
-- **30 Historical Cities**: Arranged in concentric rings around Delhi
-- **Combat Resolution**: Quick tactical battles with terrain bonuses
-- **Resource Management**: Gold for recruitment, loyalty, and special actions
-- **Scouting System**: Intelligence gathering to counter enemy bluffs
-
-### UI Components
-
-- **Interactive Map**: Terrain-coded cities with unit indicators
-- **Player Dashboards**: Resource tracking and strategy displays
-- **Truth Board**: Hidden information verification for game integrity
-- **Round Progression**: Turn-based simulation with event logging
-
-## Game Rules Summary
-
-1. **Setup**: Players choose starting cities and deploy initial forces
-2. **Deployment**: Hidden unit placement with truth board recording
-3. **Actions**: Move armies, attack cities, scout enemies, manage loyalty
-4. **Combat**: Reveal units, apply terrain/matchup bonuses, resolve quickly
-5. **Victory**: Capture Delhi + territorial control, or highest points after 30 rounds
-
-For complete rules, see `docs/PDR_2.0` - the comprehensive game design document.
-
-## Development
-
-### Running with UV
-
-```bash
-# Sync all dependencies
-uv sync
-
-# Run the app
-uv run streamlit run app.py
-
-# Test imports
-uv run python -c "import plotly; import src.engine.models; print('Success!')"
-```
-
-### Testing Scripts
-
-```bash
-# Run app launcher
-uv run python testing_scripts/run_app.py
-```
-
-## Troubleshooting
-
-### Dependency Issues
-Always use `uv run` to ensure proper environment:
-```bash
-uv run streamlit run app.py
-```
-
-### Missing plotly Error
-If you see `ModuleNotFoundError: No module named 'plotly'`, run:
-```bash
-uv sync
-uv run streamlit run app.py
-```
-
-### Port Already in Use
-Change the port if 8501 is busy:
-```bash
-uv run streamlit run app.py --server.port=8502
-```
-
-### Cairo Library Issues
-Ensure Cairo is installed for your OS. Required for plotly SVG rendering.
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Use `uv run` for all commands
-4. Follow the workspace rules in `.cursor/rules/`
-5. Submit a pull request
+- **[Game Rules](docs/game_rules.md)** — complete rules reference
+- **[Unit Guide](docs/units_guide.md)** — unit stats, terrain bonuses, and tactics
+- **[Terrain System](docs/terrain_system.md)** — terrain types and combat modifiers
+- **[Victory Conditions](docs/victory_conditions.md)** — all paths to victory
+- **[Strategy Guide](docs/strategy_guide.md)** — in-depth analysis of all 4 AI strategies
+- **[Quick Reference](docs/quick_reference.md)** — tables and calculations for gameplay
+- **[Hidden Information](docs/hidden_information.md)** — deception and bluffing mechanics
+- **[Development Setup](docs/development_setup.md)** — environment configuration
+- **[API Reference](docs/api_reference.md)** — code structure and modules
 
 ## License
 
-This project is for educational and entertainment purposes. 
+This project is for educational and personal use.
